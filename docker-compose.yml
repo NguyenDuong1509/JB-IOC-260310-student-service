@@ -13,7 +13,7 @@ services:
       SPRING_DATASOURCE_PASSWORD: 15092004
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
     depends_on:
-      department-db:
+      student-db:
         condition: service_healthy
 
   student-db:
