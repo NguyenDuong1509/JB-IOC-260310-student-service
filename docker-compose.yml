@@ -1,0 +1,36 @@
+services:
+  department-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: student-backend
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://student-db:5432/jb_ioc_251229_ss4
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: 15092004
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    depends_on:
+      department-db:
+        condition: service_healthy
+
+  student-db:
+    image: postgres:18
+    container_name: student-db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 15092004
+      POSTGRES_DB: jb_ioc_251229_ss4
+    volumes:
+      - student-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d department_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  student-db-data:
