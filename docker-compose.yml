@@ -25,9 +25,9 @@ services:
       POSTGRES_PASSWORD: 15092004
       POSTGRES_DB: jb_ioc_251229_ss4
     volumes:
-      - student-db-data:/var/lib/postgresql/data
+      - student-db-data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d department_db"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d jb_ioc_251229_ss4"]
       interval: 10s
       timeout: 5s
       retries: 5
